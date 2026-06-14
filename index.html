@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Cliente - PROXY SHADOWffx</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #050505 0%, #1a0a0a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e5e5e5;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card.active {
+            border-color: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+
+        .button {
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ef4444;
+        }
+
+        .servers-section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .server-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .server-card:hover {
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .server-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .server-info {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .server-info strong {
+            color: #ef4444;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .buttons-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .button-secondary {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .button-secondary:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">⚡ PROXY SHADOWffx</div>
+            <div class="subtitle">Painel do Cliente</div>
+        </div>
+
+        <!-- FORMULÁRIO DE ATIVAÇÃO -->
+        <div class="card" id="activation-form">
+            <div class="form-group">
+                <label for="user-ip">Seu IP</label>
+                <input type="text" id="user-ip" placeholder="Detectando..." readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="key-input">Chave de Ativação</label>
+                <input type="text" id="key-input" placeholder="Digite sua KEY aqui">
+            </div>
+
+            <button class="button" id="btn-activate">Validar Chave</button>
+
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+        </div>
+
+        <!-- PAINEL DE RESULTADO -->
+        <div class="card hidden" id="result-container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Status</div>
+                    <div class="info-value">✓ Ativo</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Plano</div>
+                    <div class="info-value" id="res-plan">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Tempo Restante</div>
+                    <div class="info-value" id="res-remaining">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Expiração</div>
+                    <div class="info-value" id="res-expire">-</div>
+                </div>
+            </div>
+
+            <div class="info-item" style="grid-column: 1/-1;">
+                <div class="info-label">Seu IP</div>
+                <div class="info-value" id="res-ip" style="color: #fff;">-</div>
+            </div>
+
+            <!-- SERVIDORES -->
+            <div class="servers-section">
+                <div class="section-title">Servidores Disponíveis</div>
+
+                <div class="server-card">
+                    <div class="server-name">FREE FIRE NORMAL</div>
+                    <div class="server-info">
+                        <strong>Tipo:</strong> HS PESCOÇO<br>
+                        <strong>IP:</strong> 2.24.121.175<br>
+                        <strong>Porta:</strong> 9999
+                    </div>
+                    <div class="status-badge">🟢 Online</div>
+                </div>
+
+                <div class="server-card">
+                    <div class="server-name">FREE FIRE MAX</div>
+                    <div class="server-info">
+                        <strong>Tipo:</strong> HS PEITO<br>
+                        <strong>IP:</strong> 2.24.121.175<br>
+                        <strong>Porta:</strong> 9998
+                    </div>
+                    <div class="status-badge">🟢 Online</div>
+                </div>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="buttons-group">
+                <button class="button-secondary" id="btn-certificate">📄 Certificado</button>
+                <button class="button-secondary" id="btn-support">💬 Suporte VIP</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÃO =====
+        const API_URL = 'https://3001-irg7jafs5agtoopjsd2p3-c625c8c5.us2.manus.computer';
+        
+        // ===== ELEMENTOS DO DOM =====
+        const userIpInput = document.getElementById('user-ip');
+        const keyInput = document.getElementById('key-input');
+        const btnActivate = document.getElementById('btn-activate');
+        const activationForm = document.getElementById('activation-form');
+        const resultContainer = document.getElementById('result-container');
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+        
+        const resIp = document.getElementById('res-ip');
+        const resPlan = document.getElementById('res-plan');
+        const resRemaining = document.getElementById('res-remaining');
+        const resExpire = document.getElementById('res-expire');
+
+        const btnCertificate = document.getElementById('btn-certificate');
+        const btnSupport = document.getElementById('btn-support');
+
+        let isValidating = false;
+
+        // ===== FETCH IP REAL =====
+        async function fetchIp() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                userIpInput.value = data.ip;
+            } catch (error) {
+                console.error('Erro ao buscar IP:', error);
+                userIpInput.value = 'Erro ao detectar';
+            }
+        }
+
+        // ===== MOSTRAR ERRO =====
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // ===== MOSTRAR SUCESSO =====
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+        }
+
+        // ===== VALIDAR KEY =====
+        btnActivate.addEventListener('click', async () => {
+            if (isValidating) return;
+            
+            const key = keyInput.value.trim();
+            const ip = userIpInput.value.trim();
+            
+            if (!key || key === '') {
+                showError('Digite uma KEY válida.');
+                return;
+            }
+
+            isValidating = true;
+            btnActivate.disabled = true;
+            btnActivate.textContent = '⏳ Validando...';
+
+            try {
+                const response = await fetch(`${API_URL}/api/validate-key`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key, ip })
+                });
+                
+                const data = await response.json();
+
+                if (data.success) {
+                    activationForm.classList.add('hidden');
+                    resultContainer.classList.remove('hidden');
+
+                    resIp.textContent = data.details.ip;
+                    resPlan.textContent = `${data.details.duration_days} Dias`;
+                    resRemaining.textContent = data.details.remaining;
+                    resExpire.textContent = data.details.expire_date;
+
+                    showSuccess('✓ Proxy ativado com sucesso!');
+                } else {
+                    showError(data.error || 'Erro ao validar KEY');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                showError('Erro ao conectar com o servidor. Tente novamente.');
+            } finally {
+                isValidating = false;
+                btnActivate.disabled = false;
+                btnActivate.textContent = 'Validar Chave';
+            }
+        });
+
+        // ===== ENTER NO CAMPO DE KEY =====
+        keyInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !isValidating) {
+                btnActivate.click();
+            }
+        });
+
+        // ===== BOTÕES DE AÇÃO =====
+        btnCertificate.addEventListener('click', () => {
+            window.open('https://freefireproxy.com.br/mitmproxy-ca-cert.pem', '_blank');
+        });
+
+        btnSupport.addEventListener('click', () => {
+            window.open('https://wa.me/5511999999999', '_blank');
+        });
+
+        // ===== PROTEÇÃO DEVTOOLS =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J'))) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+
+        // ===== INICIALIZAR =====
+        fetchIp();
+    </script>
+</body>
+</html>
